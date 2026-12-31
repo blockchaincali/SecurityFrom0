@@ -1,0 +1,7 @@
+{
+  "name": "security-from-0",
+  "version": "1.0.0",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node railway.js", "test": "node --test test/scan.test.js" }
+}

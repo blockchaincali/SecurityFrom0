@@ -1,0 +1,94 @@
+# Security From 0
+
+Learn how cyber attacks work and how to stop them, starting from nothing.
+
+**[Open the site](https://securityfrom0.vercel.app)**
+
+Most security courses assume you already know the basics. This one explains each idea in plain English, lets you try it, then gives you a case to solve. The first course covers attacks on AI agents, a fast-growing problem that few beginner courses explain.
+
+![The home page. Visitors spot attacks inside a giant zero, and its ring fills as they get them right](docs/home.png)
+
+## What's inside
+
+| Part | What you do |
+|---|---|
+| **Spot the attack** | Pick out three threats on the home page before you start. |
+| **Lessons** | Work through eight short lessons, each with a question. One has a practice terminal. |
+| **Guided case** | Investigate a fake AI skill that stole a key: find the evidence, judge what was exposed, respond, test defences and write the report. |
+| **Attack detector** | Watch a theft unfold in API traffic and tune the rules that catch it. You can also paste in your own log. |
+| **Security score** | Answer 15 questions about a business and get a score with the most important fixes first. |
+| **Website check** | Enter a website and get a score out of 100, with a fix for each problem. |
+
+![A lesson with a practice terminal](docs/lesson.png)
+
+## How the detector works
+
+Older tools look for text they already know is bad. That misses a thief who uses a stolen but valid key. This detector looks at behaviour instead:
+
+- one user opening many different accounts within a minute
+- many refused requests within a minute
+- a tiny payment followed by a far larger one to the same recipient
+- a burst of requests within ten seconds
+
+In the built-in example, the balanced setting flags the thief 28 seconds after they start and before any money moves. The strict setting takes 14 seconds, but also flags a normal user. That trade-off is the lesson. The example uses made-up data, so these numbers don't predict results on real traffic.
+
+![The attack detector showing one suspicious user](docs/detector.png)
+
+## How the website check stays safe
+
+A tool that visits any address a stranger types can be abused, so it's built with limits:
+
+- It loads the home page over http and https, follows redirects, and reads public DNS records. It never tries an attack or looks for hidden files.
+- It refuses private and internal addresses, and checks again after every redirect.
+- It connects to the exact address it checked, so the name can't be switched in between.
+- It limits each visitor to about 10 checks every ten minutes. Each server instance counts separately, so add a rate limit in your host's firewall too.
+- It doesn't store results.
+
+## Built with
+
+Plain HTML, CSS and JavaScript, with a small Node.js function for the website check. There are no packages to install and no tracking. Lesson progress stays in the visitor's browser.
+
+```
+public/index.html   the whole site
+api/scan.js         receives website check requests
+lib/scan.js         runs the checks and works out the score
+railway.js          serves the site on Railway or your own computer
+test/               tests for the website check
+```
+
+## Run it yourself
+
+You need Node 20 or later.
+
+```bash
+git clone https://github.com/blockchaincali/SecurityFrom0.git
+cd SecurityFrom0
+npm start      # then open http://localhost:3000
+npm test
+```
+
+**Vercel:** import the repository and press Deploy. `vercel.json` has the settings.
+**Railway:** deploy from the repository, then generate a domain under Settings, Networking.
+
+## What it can't do yet
+
+- The terminals are simulations that understand a few commands.
+- The detector reads past logs. It doesn't watch live traffic.
+- Scores are a starting point, not a professional security test.
+
+## What's next
+
+- [ ] Course: how the internet works
+- [ ] Course: Linux basics
+- [ ] Course: web security
+- [ ] Accounts and saved progress
+- [ ] Live alerts
+- [ ] Deeper checks for people who prove they own a site
+
+## About
+
+A personal project by **Chisom Caleb Ogueji**, a product builder and technical writer in Lagos who is learning security.
+
+[Portfolio](https://chisomcaleb.vercel.app) · [Still Asking, my newsletter](https://0xgeneral.substack.com) · [LinkedIn](https://linkedin.com/in/chisom-caleb-737525296)
+
+The cases use made-up companies, people and data.
