@@ -40,7 +40,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:28px 0}
 .o{position:relative;display:inline-grid;place-items:center;width:22px;flex:none}.o svg{width:100%;display:block}
 .o path{fill:none;stroke-width:6}.o0{stroke:var(--line)}.o1{stroke:var(--hot)}
 .o b{position:absolute;font:900 1em/1 "Red Hat Display",sans-serif}
-.o.giant{width:min(210px,56vw)}.o.giant b{font-size:min(64px,17vw);letter-spacing:-.04em}.o.giant path{stroke-width:4}.o.ok .o1,.o.wait .o1{stroke:var(--ice)}
+.o.giant{width:min(210px,56vw)}.o.giant b{font-size:min(52px,14vw);letter-spacing:-.04em}.o.giant path{stroke-width:4}.o.ok .o1,.o.wait .o1{stroke:var(--ice)}
 .ten{display:flex;align-items:flex-end;max-width:none;font:900 clamp(84px,31.4vw,452px)/.74 "Red Hat Display",sans-serif;letter-spacing:-.05em}
 .ten svg{height:.72em;width:auto;margin-left:.045em;flex:none}
 
