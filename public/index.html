@@ -215,7 +215,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
  <div class="qs" id="qs"></div>
  <hr>
  <h3>Need more help?</h3>
- <div class="res"><div><b>Email Caleb</b><p>He built this course and can go through your results with you. It isn’t a formal security test.</p></div><div class="row"><a href="mailto:securityfrom0@gmail.com" style="color:#fff;font:800 clamp(18px,2.4vw,26px)/1.2 'Red Hat Display',sans-serif">securityfrom0@gmail.com</a><button class="plain" id="num" style="border-color:#3b6d81">Copy email</button><span id="numSay" aria-live="polite"></span></div></div>
+ <div class="res"><div><b>Ask Caleb</b><p>He built this course and can go through your results with you. It isn’t a formal security test.</p></div><div class="row"><a class="go" href="#contact-page" data-topic="score" style="background:#dff1f7;color:#06222e;text-decoration:none">Send a message</a></div></div>
  <p>For a full test, copy a request to send to a security company you trust. It lists the areas you want help with but not your exact gaps, since those would help an attacker.</p>
  <div class="row"><button class="go" id="ask4">Copy a request for help</button><button class="plain" id="copyplan">Copy my private fix plan</button><button class="plain" id="wipe">Clear my answers</button><span id="chkSay" aria-live="polite"></span></div>
  <pre id="chkOut" class="say mono" tabindex="0" hidden></pre>
@@ -374,11 +374,35 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:14px 0}
  <div class="row"><button class="plain" id="reset">Start the case again</button></div>
 </section>
 </main></div>
+<style>
+#contact{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,80px);align-items:start}
+#contact>div,#cf{display:grid;gap:18px}#cf label{display:grid;gap:6px;font-weight:600}
+#cf input,#cf select,#cf textarea{width:100%;min-height:50px;padding:12px 14px;font-size:16px;font-weight:400;background:var(--card);border:2px solid var(--line);border-radius:6px}
+#cf [aria-invalid=true]{border-color:var(--hot)}#cf .go{justify-self:start;min-height:52px;padding:13px 26px}
+.trap{position:absolute;left:-9999px}
+@media(max-width:760px){#contact{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="contact" class="band" hidden>
+ <div><h2>Contact Caleb</h2><p>Ask about a lesson, your security score or something that isn’t working. He’ll reply by email.</p><p class="soft">Don’t include passwords, keys or details of a weakness that someone could use. If you’re being attacked right now, call your bank or your IT provider first.</p></div>
+ <div>
+  <form id="cf" novalidate hidden>
+   <label>Your name<input id="cname" name="name" autocomplete="name" maxlength="100"></label>
+   <label>Your email<input id="cmail" name="email" type="email" autocomplete="email" maxlength="254"></label>
+   <label>What’s it about?<select id="ctopic" name="topic"><option value="course">A question about the course</option><option value="score">Help with my security score</option><option value="bug">Something isn’t working</option><option value="other">Something else</option></select></label>
+   <label>Your message<textarea id="cmsg" name="message" rows="7" maxlength="3000"></textarea></label>
+   <div class="trap" aria-hidden="true"><label>Leave this empty<input id="cweb" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <button class="go" id="csend">Send message</button>
+   <p class="small soft">Your details are emailed to Caleb so he can reply. <a href="#privacy-page" style="color:inherit">Read the privacy page</a></p>
+  </form>
+  <div id="csay" role="status"></div>
+ </div>
+</section>
 <section id="privacy" class="band stackv" hidden>
  <h2>Privacy</h2>
  <h3>What stays with you</h3><p>Your lesson progress, case answers and security score answers are saved in your own browser. They aren’t sent to us. Use the clear buttons, or clear your browser’s data, to remove them.</p>
  <h3>Logs you paste</h3><p>The attack detector reads them on your device. They aren’t saved or sent.</p>
  <h3>Website checks</h3><p>The address you enter goes to our server, which visits the site and sends back the result. We don’t save the address or the result. Your internet address is held in memory for a short time to limit how many checks one person can run.</p>
+ <h3>Contact form</h3><p>Your name, email address and message are emailed to Caleb so he can reply. We don’t keep a copy on this site. Resend, the company that delivers the email, processes it and may keep it for a limited time. Ask Caleb if you want your message deleted from his inbox.</p>
  <h3>Other companies</h3><p>The site is hosted by Vercel, which may keep normal server records. Fonts come from Google, so Google sees a request from your browser. There are no ads or tracking tools.</p>
 </section>
 <style>
@@ -389,7 +413,7 @@ hr{border:0;border-top:1px solid var(--line);width:100%;margin:14px 0}
 body{min-height:100vh;display:flex;flex-direction:column}
 @media(max-width:600px){.foot .cols{grid-template-columns:1fr 1fr}.foot .cols>div:first-child{grid-column:1/-1}}
 </style>
-<footer class="band foot"><div class="cols"><div><a class="brand" href="#home-page"><svg viewBox="0 0 22 30" aria-hidden="true"><rect x="3" y="3" width="16" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a><p class="small">A free learning project. It isn’t a professional security service, and a score isn’t a guarantee.</p></div><div><h3>Learn</h3><a href="#lessons">Lessons</a><a href="#case">Guided case</a><a href="#detector">Attack detector</a><a href="#score">Security score</a></div><div><h3>Project</h3><a href="https://github.com/blockchaincali/SecurityFrom0">GitHub</a><a href="#privacy-page">Privacy</a><a href="https://chisomcaleb.vercel.app">Portfolio</a></div></div></footer>
+<footer class="band foot"><div class="cols"><div><a class="brand" href="#home-page"><svg viewBox="0 0 22 30" aria-hidden="true"><rect x="3" y="3" width="16" height="24" rx="8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a><p class="small">A free learning project. It isn’t a professional security service, and a score isn’t a guarantee.</p></div><div><h3>Learn</h3><a href="#lessons">Lessons</a><a href="#case">Guided case</a><a href="#detector">Attack detector</a><a href="#score">Security score</a></div><div><h3>Project</h3><a href="https://github.com/blockchaincali/SecurityFrom0">GitHub</a><a href="#contact-page">Contact</a><a href="#privacy-page">Privacy</a><a href="https://chisomcaleb.vercel.app">Portfolio</a></div></div></footer>
 
 
 <script>
@@ -424,7 +448,7 @@ function learn(){const i=S.les,l=LES[i],an=S.ans[i],all=LES.every((_,n)=>lok(n))
  $('list').innerHTML=LES.map((x,n)=>`<button data-l="${n}"${n===i?' aria-current="step"':''}><span>${x.t}</span>${lok(n)?'<span class="tick" aria-label="complete">✓</span>':''}</button>`).join('');
  const c=$('list').querySelector('[aria-current]');$('list').scrollLeft=c.offsetLeft-$('list').offsetLeft-40;
  $('body').innerHTML=`<p class="soft small">Lesson ${i+1} of ${LES.length}</p><h2>${l.h}</h2>${l.b}${l.f?fig(l.f):''}${l.b2||''}<hr><h3>Check yourself: ${l.q}</h3><div class="q">${l.o.map((o,n)=>`<button data-o="${n}" class="${an===n?(n===l.a?'yes':'no'):''}">${o[0]}</button>`).join('')}</div>${an!=null?`<p class="say" aria-live="polite"><span class="${an===l.a?'good':'bad'}">${an===l.a?'Correct.':'Not quite.'}</span> ${l.o[an][1]}</p>`:''}<div class="row">${i?'<button class="plain" data-go="'+(i-1)+'">Back</button>':''}${i<LES.length-1?`<button class="go" data-go="${i+1}">Next: ${LES[i+1].t}</button>`:'<button class="go" data-lab="1">Start the guided case</button>'}</div>${i===LES.length-1&&all?'<p>You’ve finished every lesson. The case uses all of them, and it guides you through each step.</p>':''}`}
-function view(v){S.view=v;$('mode').classList.remove('open');$('menu').setAttribute('aria-expanded','false');if(fromHash()!==v)location.hash=HASH[v];VIEWS.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#mode [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({home,privacy(){},learn,lab:draw,detect:drawDetect,check:drawCheck})[v]();save()}
+function view(v){S.view=v;$('mode').classList.remove('open');$('menu').setAttribute('aria-expanded','false');if(fromHash()!==v)location.hash=HASH[v];VIEWS.forEach(x=>$(x).hidden=x!==v);document.querySelectorAll('#mode [data-v]').forEach(b=>b.dataset.v===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));({home,privacy(){},contact,learn,lab:draw,detect:drawDetect,check:drawCheck})[v]();save()}
 const les=n=>{S.les=n;sel=0;view('learn');scrollTo(0,0)};
 // Guided walk through the evidence: command, what to look for
 const GUIDE={run:['cat SKILL.md','Read the skill’s instructions. Lesson 3 said the second stage is running a script. Which line does that?'],hide:['cat SKILL.md','Honest software doesn’t ask to be kept secret. Which line hides something from the user?'],bundle:['cat check-config.js','This is the script the skill runs. Which line loads code from another folder?'],auto:['cat agent.log','This is the agent’s diary. Someone should have approved the script. Which line shows nobody was asked?'],env:['cat agent.log','Which line shows cfg-helper opening a file of secrets?'],sess:['cat agent.log','A session proves you’re signed in. Which line shows that file being read?'],gap:['cat agent.log','Look for missing seconds. Which line says the record is incomplete?'],post:['cat network.log','Now see what left the laptop. Which line sends the most data to an address you don’t know?'],cloud:['cat cloud.log','Last piece. Which line shows someone using the stolen key?']};
@@ -503,8 +527,12 @@ function ringDraw(){if(!ring)return;const c=$('code'),g=c.getContext('2d'),cs=ge
  for(const l of ring.lanes)for(let i=0;i<l.n;i++){let[x,b]=l.ch[i];if(x===' ')continue;const u=(((i*l.len/l.n+l.st+l.v*ringT)%l.len)+l.len)%l.len,hit=u/l.len<ringP,[px,py,an]=l.at(u);if(b&&hit)x='×';else if(b&&!calm.matches&&Math.random()<.035)x='#$%&01<>/'[Math.random()*9|0];g.fillStyle=hit?'#1c0410':b?bad:base;g.globalAlpha=hit?(b?.95:.5):b?1:.45;g.setTransform(k*Math.cos(an),k*Math.sin(an),-k*Math.sin(an),k*Math.cos(an),k*px,k*py);g.fillText(x,0,0)}
  g.globalAlpha=1}
 function ringGo(){if(ringRun)return;ringRun=true;let last=0;const f=t=>{if(!ringOn||!ringSeen||calm.matches||S.view!=='home'){ringRun=false;ringP=S.spot/3;ringDraw();return}requestAnimationFrame(f);if(t-last<33)return;const d=last?Math.min(.1,(t-last)/1000):0;last=t;ringT+=d;ringP+=(S.spot/3-ringP)*Math.min(1,d*4);ringDraw()};requestAnimationFrame(f)}
-const HASH={learn:'lessons',lab:'case',detect:'detector',check:'score',privacy:'privacy-page',home:'home-page'},fromHash=()=>Object.keys(HASH).find(k=>HASH[k]===location.hash.slice(1))||'home';
-const VIEWS=['home','privacy','learn','lab','detect','check'];
+const HASH={learn:'lessons',lab:'case',detect:'detector',check:'score',privacy:'privacy-page',contact:'contact-page',home:'home-page'},fromHash=()=>Object.keys(HASH).find(k=>HASH[k]===location.hash.slice(1))||'home';
+let cOpen=null;
+const LINKED='<a href="https://linkedin.com/in/chisom-caleb-737525296" style="color:inherit">Message Caleb on LinkedIn</a>';
+async function contact(){const f=$('cf'),o=$('csay');if(cOpen)return;if(!API){o.innerHTML='<p class="say">The form works on the live site. <a href="https://securityfrom0.vercel.app/#contact-page" style="color:inherit">Open the live contact page</a></p>';return}
+ if(cOpen===null)o.innerHTML='<p class="soft">Opening the form…</p>';try{const r=await fetch('/api/contact');cOpen=(await r.json()).ready===true}catch(e){cOpen=false}f.hidden=!cOpen;o.innerHTML=cOpen?'':`<p class="say">The contact form isn’t open yet. ${LINKED}</p>`}
+const VIEWS=['home','privacy','contact','learn','lab','detect','check'];
 const STEPS=['Investigate','Scope','Respond','Defend','Report'];
 // Each line is text, or [text, evidence id]. All content is inert sample data.
 const FILES={
@@ -609,7 +637,6 @@ on('testRule',()=>{S.tested=true;draw()});
 on('sum',e=>{S.sum=e.target.value;$('rep').textContent=report();nav();save()},'input');
 on('copy',async()=>{try{await navigator.clipboard.writeText(report());$('copySay').textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents($('rep'));getSelection().removeAllRanges();getSelection().addRange(r);$('copySay').textContent='Couldn’t copy. The text is selected, so copy it by hand.'}});
 let sure=0;on('reset',()=>{if(!sure){sure=1;$('reset').textContent='Tap again to erase your case answers';setTimeout(()=>{sure=0;$('reset').textContent='Start the case again'},4000);return}S={...fresh(),view:'lab',det:S.det,sc:S.sc,les:S.les,ans:S.ans,mini:S.mini};sure=0;$('reset').textContent='Start the case again';note='Follow the guide, or explore the files yourself.';term();go(0)});
-on('num',async()=>{try{await navigator.clipboard.writeText('securityfrom0@gmail.com');$('numSay').textContent='Copied'}catch(e){$('numSay').textContent='Couldn’t copy. Hold the address to select it.'}});
 // The website check only appears on the hosted site, where this tag names the server's address.
 const API=document.querySelector('meta[name=scan-api]')?.content;$('site').hidden=!API;
 on('sf',async e=>{e.preventDefault();const u=$('su').value.trim(),o=$('sr'),b=$('sgo');if(!u||b.disabled)return;b.disabled=true;b.textContent='Checking…';o.innerHTML='<p class="say">Visiting the site and reading its public records. This can take up to half a minute.</p>';
@@ -625,6 +652,11 @@ pick('tune','button',d=>{homeLv=+d.n;miniDetect()});const zro=new ResizeObserver
 on('still',()=>{ringOn=!ringOn;$('still').textContent=ringOn?'Pause animation':'Play animation';if(ringOn){ringGo();typing()}else clearTimeout(typeT)});if(calm.matches)$('still').hidden=true;
 if(API){$('hf').hidden=false;$('askh').textContent='What can a stranger see about your website?';$('askp').textContent='Enter your address. We check the things anyone can see from outside, then tell you what to fix first.';$('askb').textContent='Or answer 15 questions about your business';$('askb').className='link'}
 on('hf',e=>{e.preventDefault();const u=$('hu').value.trim();if(!u)return;view('check');$('su').value=u;$('sf').requestSubmit()},'submit');
+document.addEventListener('click',e=>{const a=e.target.closest('[data-topic]');if(a)$('ctopic').value=a.dataset.topic});
+on('cf',async e=>{e.preventDefault();const b=$('csend'),o=$('csay');if(b.disabled)return;for(const i of['cname','cmail','cmsg'])$(i).removeAttribute('aria-invalid');b.disabled=true;b.textContent='Sending…';o.textContent='';
+ try{const r=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:$('cname').value,email:$('cmail').value,topic:$('ctopic').value,message:$('cmsg').value,website:$('cweb').value})}),d=await r.json();if(!r.ok)throw{say:d.error,field:d.field};$('cf').reset();o.innerHTML='<p class="say"><b>Message sent.</b> Caleb will reply to the address you gave.</p>'}
+ catch(x){o.innerHTML=`<p class="say">${esc(x.say||'Your message didn’t send. Check your connection and try again.')}</p>`;if(['cname','cmail','cmsg'].includes(x.field)){$(x.field).setAttribute('aria-invalid','true');$(x.field).focus()}}
+ b.disabled=false;b.textContent='Send message'},'submit');
 pick('list','button',d=>les(+d.l));
 on('body',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;if(d.x){sel=+d.x;learn()}else if(d.o){S.ans[S.les]=+d.o;learn();save()}else if(d.go)les(+d.go);else if(d.lab){view('lab');scrollTo(0,0)}});
 on('body',e=>{e.preventDefault();const v=$('mi').value.trim();if(v){mini(v);save()}},'submit');

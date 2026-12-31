@@ -3,5 +3,5 @@
   "version": "1.0.0",
   "private": true,
   "engines": { "node": ">=20" },
-  "scripts": { "start": "node railway.js", "test": "node --test test/scan.test.js" }
+  "scripts": { "start": "node railway.js", "test": "node --test test/scan.test.js test/contact.test.js" }
 }
