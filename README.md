@@ -18,7 +18,7 @@ Most security courses assume you already know the basics. This one explains each
 | **Attack detector** | Watch a theft unfold in API traffic and tune the rules that catch it. You can also paste in your own log. |
 | **Security score** | Answer 15 questions about a business and get a score with the most important fixes first. |
 | **Website check** | Enter a website and get a score out of 100, with a fix for each problem. |
-| **Contact form** | Ask a question and get a reply by email. |
+| **Contact page** | Pick a topic, ask a question and get a reply by email. It also covers what to do first if you're being attacked. |
 
 ![A lesson with a practice terminal](docs/lesson.png)
 
@@ -51,18 +51,23 @@ A tool that visits any address a stranger types can be abused, so it's built wit
 - It limits each visitor to about 10 checks every ten minutes. Each server instance counts separately, so add a rate limit in your host's firewall too.
 - It doesn't store results.
 
+![The contact page](docs/contact.png)
+
 ## Built with
 
-Plain HTML, CSS and JavaScript, with two small Node.js functions for the website check and the contact form. There are no packages to install and no tracking. Lesson progress stays in the visitor's browser.
+Plain HTML, CSS and JavaScript, with two small Node.js functions for the website check and the contact form. There are no packages to install and no tracking. Lesson progress stays in the visitor's browser. The only round shape in the design is the 0, which also shows progress, evidence and scores.
 
 ```
-public/index.html   the whole site
+pages/              the content of each page, plus the shared layout
+build.js            puts each page inside the layout and writes it to public/
+public/app.js       lessons, case, detector and score
+public/styles.css   the design, dark and light
 api/scan.js         receives website check requests
 api/contact.js      emails contact form messages
 lib/contact.js      checks each message before it's sent
 lib/scan.js         runs the checks and works out the score
 railway.js          serves the site on Railway or your own computer
-test/               tests for the website check and contact form
+test/               tests for the website check, contact form and pages
 ```
 
 ## Run it yourself
@@ -72,7 +77,8 @@ You need Node 20 or later.
 ```bash
 git clone https://github.com/blockchaincali/SecurityFrom0.git
 cd SecurityFrom0
-npm start      # then open http://localhost:3000
+npm start        # then open http://localhost:3000
+npm run build    # after you edit anything in pages/
 npm test
 ```
 

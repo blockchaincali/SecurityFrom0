@@ -1,0 +1,22 @@
+<!-- {"title":"Attack detector | Security From 0","description":"See how behaviour gives away a thief with a real API key, then check your own log in the browser.","path":"/detector"} -->
+<section class="band head">
+ <h1>Catch an attack while it’s happening</h1>
+ <div><p class="lead">Older security tools look for text they already know is bad. That fails when a thief uses a real key and sends requests that look normal. This detector watches behaviour instead.</p></div>
+</section>
+<section class="band dark console">
+ <div class="row between"><h2 id="dttl">Eight minutes at a lender</h2><p id="dsrc" class="small soft"></p></div>
+ <div class="deck">
+  <div><div class="lanes" id="lanes"></div><div class="nums" id="nums" aria-live="polite"></div></div>
+  <div class="rules"><h3>Rules</h3><div id="drules"></div><label>How strict <select id="dlvl"><option value="0">Relaxed</option><option value="1">Balanced</option><option value="2">Strict</option></select></label><p class="small soft">Try turning the rules off one at a time. Find the setting that stops the theft without bothering normal users.</p></div>
+ </div>
+</section>
+<section class="band split">
+ <div class="stick"><h2>What it noticed</h2><p>Each alert says who, what they did and what to do about it.</p>
+  <dl><dt>API</dt><dd>A door that lets programs talk to each other. A banking app uses one to show your balance or send money.</dd><dt>API key</dt><dd>The pass a program shows at that door. A stolen pass still opens it.</dd><dt>Behaviour</dt><dd>What the pass holder does. One partner opening 24 strangers’ accounts in a minute is odd, even with a valid pass.</dd></dl></div>
+ <div id="als"></div>
+</section>
+<section class="band dark own">
+ <div><h2>Check your own log</h2><p>Paste one request per line as <code>time,who,action,target,status,amount</code>. Action is view or pay.</p><p>The log is read on this page only and isn’t saved or sent. Remove names and full account numbers first.</p></div>
+ <div><label for="log"><b>Log lines</b></label><textarea id="log" rows="9" spellcheck="false" placeholder="02:14:00,partner-17,view,acct-1001,200,0"></textarea>
+ <div class="row"><button class="go hot" id="runlog">Check this log</button><button class="plain" id="sample">Back to the example</button></div><p id="logSay" aria-live="polite"></p></div>
+</section>

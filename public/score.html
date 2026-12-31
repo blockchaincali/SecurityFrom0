@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Security score | Security From 0</title>
+<meta name="description" content="Check what your website shows a stranger, then answer 15 plain questions for a security score and the fixes to make first.">
+<meta name="theme-color" content="#04161e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 30 30'%3E%3Crect x='3' y='3' width='16' height='24' rx='8' fill='none' stroke='%23ff2e7e' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://securityfrom0.vercel.app/score">
+<meta property="og:title" content="Security score | Security From 0"><meta property="og:description" content="Check what your website shows a stranger, then answer 15 plain questions for a security score and the fixes to make first."><meta property="og:type" content="website"><meta property="og:url" content="https://securityfrom0.vercel.app/score"><meta property="og:image" content="https://securityfrom0.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Mono:wght@400;600;700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/boot.js"></script>
+</head><body data-page="score">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a>
+ <button id="menu" aria-expanded="false" aria-controls="mode">Menu</button>
+ <nav id="mode" aria-label="Main"><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a><a href="/contact">Contact</a><button id="theme">Light mode</button><a class="go" href="/lessons">Start learning</a></nav>
+</header>
+<main id="main">
+<section class="band head">
+ <h1>How secure is your business?</h1>
+ <div><p class="lead">Two checks. One looks at your website from outside. The other asks how you work, then tells you what to fix first.</p></div>
+</section>
+<section class="band pink" id="site">
+ <h2>Check your website</h2>
+ <p>We visit your home page like a normal browser and read public records. We don’t try any attacks, and we don’t keep the result.</p>
+ <form id="sf"><input id="su" aria-label="Website address" placeholder="example.com" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false"><button class="go" id="sgo">Check my website</button></form>
+</section>
+<div class="band" id="srb" hidden><div id="sr" aria-live="polite"></div></div>
+<section class="band quiz" id="questions">
+ <div class="stick"><h2>Check how you work</h2><div id="res" aria-live="polite"></div></div>
+ <div><p class="soft">“Not sure” counts as no, because an attacker won’t wait for you to find out. The score uses only your answers, so it isn’t a guarantee.</p><div id="fixes"></div><div id="qs"></div></div>
+</section>
+<section class="band dark help">
+ <div><h2>Need a hand with the results?</h2><p class="lead">Caleb built this course and can go through your results with you. It isn’t a formal security test.</p><div class="row"><a class="go hot" href="/contact#score">Ask Caleb</a></div></div>
+ <div><h3>Want a full test?</h3><p>Copy a request to send to a security company you trust. It lists the areas you want help with but not your exact gaps, since those would help an attacker.</p>
+ <div class="row"><button class="plain" id="ask4">Copy a request for help</button><button class="plain" id="copyplan">Copy my private fix plan</button><button class="link" id="wipe">Clear my answers</button></div><p id="chkSay" aria-live="polite"></p><pre id="chkOut" class="mono" tabindex="0" hidden></pre></div>
+</section>
+</main>
+<footer class="foot band dark">
+ <div class="cols">
+  <div><a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a><p>A free learning project. It isn’t a professional security service, and a score isn’t a guarantee.</p></div>
+  <div><h2>Learn</h2><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a></div>
+  <div><h2>Project</h2><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/blockchaincali/SecurityFrom0">GitHub</a><a href="https://chisomcaleb.vercel.app">Portfolio</a></div>
+ </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body></html>

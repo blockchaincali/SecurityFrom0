@@ -1,0 +1,20 @@
+<!-- {"title":"Security score | Security From 0","description":"Check what your website shows a stranger, then answer 15 plain questions for a security score and the fixes to make first.","path":"/score"} -->
+<section class="band head">
+ <h1>How secure is your business?</h1>
+ <div><p class="lead">Two checks. One looks at your website from outside. The other asks how you work, then tells you what to fix first.</p></div>
+</section>
+<section class="band pink" id="site">
+ <h2>Check your website</h2>
+ <p>We visit your home page like a normal browser and read public records. We don’t try any attacks, and we don’t keep the result.</p>
+ <form id="sf"><input id="su" aria-label="Website address" placeholder="example.com" inputmode="url" autocapitalize="off" autocomplete="url" spellcheck="false"><button class="go" id="sgo">Check my website</button></form>
+</section>
+<div class="band" id="srb" hidden><div id="sr" aria-live="polite"></div></div>
+<section class="band quiz" id="questions">
+ <div class="stick"><h2>Check how you work</h2><div id="res" aria-live="polite"></div></div>
+ <div><p class="soft">“Not sure” counts as no, because an attacker won’t wait for you to find out. The score uses only your answers, so it isn’t a guarantee.</p><div id="fixes"></div><div id="qs"></div></div>
+</section>
+<section class="band dark help">
+ <div><h2>Need a hand with the results?</h2><p class="lead">Caleb built this course and can go through your results with you. It isn’t a formal security test.</p><div class="row"><a class="go hot" href="/contact#score">Ask Caleb</a></div></div>
+ <div><h3>Want a full test?</h3><p>Copy a request to send to a security company you trust. It lists the areas you want help with but not your exact gaps, since those would help an attacker.</p>
+ <div class="row"><button class="plain" id="ask4">Copy a request for help</button><button class="plain" id="copyplan">Copy my private fix plan</button><button class="link" id="wipe">Clear my answers</button></div><p id="chkSay" aria-live="polite"></p><pre id="chkOut" class="mono" tabindex="0" hidden></pre></div>
+</section>

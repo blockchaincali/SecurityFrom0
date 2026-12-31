@@ -2,6 +2,12 @@
   "name": "security-from-0",
   "version": "1.0.0",
   "private": true,
-  "engines": { "node": ">=20" },
-  "scripts": { "start": "node railway.js", "test": "node --test test/scan.test.js test/contact.test.js" }
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "start": "node railway.js",
+    "test": "node --test test/scan.test.js test/contact.test.js test/site.test.js"
+  }
 }

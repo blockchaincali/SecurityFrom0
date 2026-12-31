@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The case of the fake skill | Security From 0</title>
+<meta name="description" content="A guided investigation. Read the logs, find how a fake AI skill stole a key, then stop the next one.">
+<meta name="theme-color" content="#04161e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 30 30'%3E%3Crect x='3' y='3' width='16' height='24' rx='8' fill='none' stroke='%23ff2e7e' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://securityfrom0.vercel.app/case">
+<meta property="og:title" content="The case of the fake skill | Security From 0"><meta property="og:description" content="A guided investigation. Read the logs, find how a fake AI skill stole a key, then stop the next one."><meta property="og:type" content="website"><meta property="og:url" content="https://securityfrom0.vercel.app/case"><meta property="og:image" content="https://securityfrom0.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Mono:wght@400;600;700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/boot.js"></script>
+</head><body data-page="case">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a>
+ <button id="menu" aria-expanded="false" aria-controls="mode">Menu</button>
+ <nav id="mode" aria-label="Main"><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a><a href="/contact">Contact</a><button id="theme">Light mode</button><a class="go" href="/lessons">Start learning</a></nav>
+</header>
+<main id="main">
+<section class="band head">
+ <h1>The case of the fake skill</h1>
+ <div><p class="lead">At 09:41 a cloud provider warned Halden Studio about a login from a new place. About 40 minutes earlier, a developer named Mira had asked her coding agent for a commit message. Find out how the two connect.</p><p class="small soft">Training simulation. The company, people, files and addresses are made up, and nothing here runs real code.</p></div>
+</section>
+<nav id="nav" class="band" aria-label="Case steps"></nav>
+<section id="p0" class="band" data-p>
+ <div class="desk">
+  <div>
+   <div id="screen" role="log" aria-label="Terminal output"></div>
+   <p id="note" aria-live="polite"></p>
+   <form id="ask"><input id="cmd" aria-label="Command" placeholder="Type a command, such as help" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go">Run</button></form>
+   <div id="chips"></div>
+  </div>
+  <aside id="side">
+   <div class="coach" id="coach"></div>
+   <div id="cnt"></div>
+   <ul id="found"></ul>
+   <div class="row"><button class="go" id="to1">Decide what was exposed</button></div>
+  </aside>
+ </div>
+</section>
+
+<section id="p1" class="band" data-p hidden>
+ <h2>What did the attacker reach?</h2>
+ <button class="link" data-les="5">Review the lesson for this step</button>
+ <p>Logs rarely show everything. Choose “confirmed” only when a log line proves it, and “possible” when the records can’t rule it out.</p>
+ <div class="assets" id="assets"></div>
+ <div class="row"><button class="go" id="to2">Plan the response</button><span id="scopeSay" aria-live="polite"></span></div>
+</section>
+
+<section id="p2" class="band" data-p hidden>
+ <h2>What do you do first?</h2>
+ <button class="link" data-les="6">Review the lesson for this step</button>
+ <p>Tap the actions in the order you would take them. Tap a numbered one to take it back. More than one order works.</p>
+ <div class="two"><div class="acts" id="acts"></div><div id="orderOut" aria-live="polite"></div></div>
+ <div class="row"><button class="go" id="checkOrder">Check my order</button><button class="plain" id="clearOrder">Clear</button><button class="plain" id="to3">Build the defence</button></div>
+</section>
+
+<section id="p3" class="band" data-p hidden>
+ <h2>Stop it, then prove it</h2>
+ <button class="link" data-les="7">Review the lesson for this step</button>
+ <p>You have time to roll out two controls. Choose them, then replay three attacks. Each attack works a little differently.</p>
+ <div class="ctls" id="ctls"></div>
+ <div class="row"><button class="go" id="replay">Replay the attacks</button><span id="ctlSay" aria-live="polite"></span></div>
+ <div id="runs"></div>
+ <hr>
+ <h2>Write an alert that catches the next one</h2>
+ <button class="link" data-les="7">Review the lesson for this step</button>
+ <p>A good rule catches the attacks and stays quiet during normal work. Test yours against seven recorded sessions.</p>
+ <div class="rule">
+  <label>When this <select id="rw"><option value="skill">a skill’s script</option><option value="agent">the agent or anything it starts</option><option value="any">any program</option></select></label>
+  <label>reads <select id="rr"><option value="any">any file</option><option value="secret">a file holding secrets</option></select></label>
+  <label>and within a minute <select id="rt"><option value="net">contacts any address</option><option value="new">contacts a new address</option></select></label>
+ </div>
+ <div class="row"><button class="go" id="testRule">Test the rule</button><span id="ruleSay" aria-live="polite"></span></div>
+ <div id="sess"></div>
+ <div class="row"><button class="plain" id="to4">Write the report</button></div>
+</section>
+
+<section id="p4" class="band" data-p hidden>
+ <h2>Your incident report</h2>
+ <p>Incident reports are read by busy people. Say what happened in one or two plain sentences, and the lab fills in the rest from your work.</p>
+ <label><b>What happened?</b><textarea id="sum" rows="4" placeholder="A developer’s coding agent installed…"></textarea></label>
+ <div class="score" id="score"></div>
+ <div class="row"><button class="go" id="copy">Copy the report</button><span id="copySay" aria-live="polite"></span></div>
+ <pre id="rep" tabindex="0"></pre>
+ <hr>
+ <h2>What this lab was based on</h2>
+ <div class="learn">
+  <div><h3>The real campaign</h3><p>In December 2026, JFrog reported about 10,000 fake skills on the skills.sh directory. They told coding agents to run a script that installed password-stealing malware on Windows.</p></div>
+  <div><h3>The OWASP agent risks</h3><p>This case touches ASI04, agentic supply chain vulnerabilities, ASI05, unexpected code execution, and ASI03, identity and privilege abuse.</p></div>
+  <div><h3>What you practised</h3><p>Reading logs, building a timeline, judging exposure, ordering a response, testing controls and tuning an alert for false alarms.</p></div>
+ </div>
+ <p><a href="https://snyk.io/blog/leaderboardcoup-skills-sh-malicious-agent-skills/">Read Snyk’s analysis of the real campaign</a></p>
+ <div class="row"><button class="plain" id="reset">Start the case again</button></div>
+</section>
+</main>
+<footer class="foot band dark">
+ <div class="cols">
+  <div><a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a><p>A free learning project. It isn’t a professional security service, and a score isn’t a guarantee.</p></div>
+  <div><h2>Learn</h2><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a></div>
+  <div><h2>Project</h2><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/blockchaincali/SecurityFrom0">GitHub</a><a href="https://chisomcaleb.vercel.app">Portfolio</a></div>
+ </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body></html>

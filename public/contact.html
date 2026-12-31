@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact Caleb | Security From 0</title>
+<meta name="description" content="Ask Caleb about a lesson, your security score or something that isn’t working.">
+<meta name="theme-color" content="#04161e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 0 30 30'%3E%3Crect x='3' y='3' width='16' height='24' rx='8' fill='none' stroke='%23ff2e7e' stroke-width='6'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://securityfrom0.vercel.app/contact">
+<meta property="og:title" content="Contact Caleb | Security From 0"><meta property="og:description" content="Ask Caleb about a lesson, your security score or something that isn’t working."><meta property="og:type" content="website"><meta property="og:url" content="https://securityfrom0.vercel.app/contact"><meta property="og:image" content="https://securityfrom0.vercel.app/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;700;800;900&family=Red+Hat+Mono:wght@400;600;700&family=Red+Hat+Text:wght@400;600&display=swap">
+<link rel="stylesheet" href="/styles.css">
+<script src="/boot.js"></script>
+</head><body data-page="contact">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+ <a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a>
+ <button id="menu" aria-expanded="false" aria-controls="mode">Menu</button>
+ <nav id="mode" aria-label="Main"><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a><a href="/contact">Contact</a><button id="theme">Light mode</button><a class="go" href="/lessons">Start learning</a></nav>
+</header>
+<main id="main">
+<section class="band reach">
+ <div class="lede">
+  <h1>Stuck on something? Ask Caleb.</h1>
+  <p class="lead">He runs this project, so your question goes straight to the person who can fix it.</p>
+  <h2>What happens next</h2>
+  <ol><li>Your message is emailed to Caleb.</li><li>He reads it and replies to your address.</li><li>This site doesn’t keep a copy.</li></ol>
+  <div class="links"><a href="https://linkedin.com/in/chisom-caleb-737525296">LinkedIn</a><a href="https://github.com/blockchaincali/SecurityFrom0/issues">Report a bug on GitHub</a></div>
+ </div>
+ <div class="panel" id="desk">
+  <form id="cf" novalidate>
+   <fieldset><legend>What’s it about?</legend><div class="topics">
+    <label><input type="radio" name="topic" value="course" checked><span>A lesson</span></label>
+    <label><input type="radio" name="topic" value="score"><span>My security score</span></label>
+    <label><input type="radio" name="topic" value="bug"><span>Something’s broken</span></label>
+    <label><input type="radio" name="topic" value="other"><span>Something else</span></label></div></fieldset>
+   <div class="duo"><label>Your name<input id="cname" name="name" autocomplete="name" maxlength="100"></label>
+   <label>Your email<input id="cmail" name="email" type="email" autocomplete="email" maxlength="254"></label></div>
+   <label>Your message<textarea id="cmsg" name="message" rows="7" maxlength="3000" aria-describedby="chint"></textarea></label>
+   <div class="row between small soft"><p id="chint"></p><p id="ccount">0 / 3,000</p></div>
+   <div class="trap" aria-hidden="true"><label>Leave this empty<input id="cweb" name="website" tabindex="-1" autocomplete="off"></label></div>
+   <div id="csay" role="status"></div>
+   <button class="go hot wide" id="csend">Send message</button>
+   <p class="small soft">Your details are only used to reply. <a href="/privacy#contact-form">How your message is handled</a></p>
+  </form>
+  <div id="csent" tabindex="-1" hidden></div>
+ </div>
+</section>
+<section class="band pink urgent">
+ <h2>Being attacked right now?</h2>
+ <div><p class="lead">Don’t wait for a reply here. Do these first.</p><ol><li><b>Money involved?</b> Call your bank on the number printed on your card.</li><li><b>At work?</b> Call your IT provider. Don’t email, since the attacker may be reading it.</li><li><b>Account taken over?</b> Change the password from a different, clean device.</li></ol></div>
+</section>
+<section class="band safe"><h2>Keep secrets out of your message</h2><p class="lead">Never send passwords, keys or the details of a weakness someone could use. If one matters to your question, just say what kind it is.</p></section>
+</main>
+<footer class="foot band dark">
+ <div class="cols">
+  <div><a class="brand" href="/"><svg viewBox="0 0 22 30" aria-hidden="true"><path d="M11 3a8 8 0 0 1 8 8v8a8 8 0 0 1-16 0v-8a8 8 0 0 1 8-8" fill="none" stroke="currentColor" stroke-width="6"/><path d="M11 3a8 8 0 0 1 8 8v8" fill="none" stroke="#ff2e7e" stroke-width="6"/></svg>Security From 0</a><p>A free learning project. It isn’t a professional security service, and a score isn’t a guarantee.</p></div>
+  <div><h2>Learn</h2><a href="/lessons">Lessons</a><a href="/case">Guided case</a><a href="/detector">Attack detector</a><a href="/score">Security score</a></div>
+  <div><h2>Project</h2><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="https://github.com/blockchaincali/SecurityFrom0">GitHub</a><a href="https://chisomcaleb.vercel.app">Portfolio</a></div>
+ </div>
+</footer>
+<div id="tip" role="tooltip" hidden></div>
+<script src="/app.js"></script>
+</body></html>
