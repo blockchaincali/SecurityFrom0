@@ -13,7 +13,7 @@ Most security courses assume you already know the basics. This one explains each
 | Part | What you do |
 |---|---|
 | **Spot the attack** | Pick out three threats on the home page before you start. |
-| **Lessons** | Work through eight short lessons, each with a question. One has a practice terminal. |
+| **Lessons** | Work through eight short lessons, each with a question. One has a practice terminal. Switch between plain English and technical wording at any time. |
 | **Guided case** | Investigate a fake AI skill that stole a key: find the evidence, judge what was exposed, respond, test defences and write the report. |
 | **Attack detector** | Watch a theft unfold in API traffic and tune the rules that catch it. You can also paste in your own log. |
 | **Security score** | Answer 15 questions about a business and get a score with the most important fixes first. |
@@ -21,6 +21,12 @@ Most security courses assume you already know the basics. This one explains each
 | **Contact form** | Ask a question and get a reply by email. |
 
 ![A lesson with a practice terminal](docs/lesson.png)
+
+## Two ways to read each lesson
+
+The plain English version assumes no background. The technical version uses the words you'll meet at work, such as egress allowlist and MITRE ATT&CK. Every technical term has a dotted underline. Hover over it, tap it or tab to it to see the meaning in simple words, with an example.
+
+![A technical lesson with a term explained in plain words](docs/technical.png)
 
 ## How the detector works
 
