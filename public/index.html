@@ -81,6 +81,7 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 #typed::after{content:"";display:inline-block;width:.55em;height:1.05em;background:var(--hot);vertical-align:-.15em;margin-left:3px}
 .zero{position:relative;width:100%;max-width:500px;min-height:640px;justify-self:center;display:grid;align-items:center}
 .zero svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#code{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--btnink);outline:0 solid light-dark(#ff86b3,#b80a50)}
 .zero path{fill:none}#zt{stroke:var(--btn)}#zp{stroke:var(--hot)}#zp.move{transition:stroke-dashoffset .9s cubic-bezier(.3,.8,.3,1)}
 #spot{position:relative;display:grid;gap:12px;padding:0 calc(var(--sw,54px) + clamp(16px,6%,34px))}
 #spot h3{font-size:22px;line-height:1.15;font-weight:800;text-align:center}
@@ -125,9 +126,9 @@ button,select,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
    <p id="typed" aria-hidden="true">Spot a fake AI skill</p>
    <p class="lead">Free lessons in plain English, then a case to solve. You learn how an attack works, find the evidence and shut it down.</p>
    <div class="row"><a class="go" href="#lessons" id="begin">Start lesson 1</a><a class="plain" href="#score">Check my business</a></div>
-   <p class="soft">No sign-up. Your progress stays in your browser.</p>
+   <p class="soft">No sign-up. Your progress stays in your browser. <button class="link" id="still" style="padding:0 4px;min-height:32px;font-weight:400;color:inherit">Pause animation</button></p>
   </div>
-  <div class="zero" id="zero"><svg aria-hidden="true"><path id="zt"/><path id="zp"/></svg><div id="spot" aria-live="polite"></div></div>
+  <div class="zero" id="zero"><svg aria-hidden="true"><path id="zt"/><path id="zp"/></svg><canvas id="code" aria-hidden="true"></canvas><div id="spot" aria-live="polite"></div></div>
  </div>
  <div class="band dark">
   <div class="facts">
@@ -480,6 +481,7 @@ const SPOT=[{q:'Your AI agent wants to do three things. Which one do you stop?',
 {q:'Three users are on a bank’s system. Which one is the thief?',o:[['One opens 24 strangers’ accounts in a minute','The key is real, but no normal user behaves like this. That’s what the detector looks for.'],['One checks their balance twice','People do that all the time.'],['One pays 12 staff on payday','It’s fast, but it’s a normal payroll run.']],a:0}];
 let pickd=null,homeLv=1,typeT;
 function zero(){const b=$('zero'),w=b.clientWidth,h=b.clientHeight;if(!w)return;const s=Math.max(30,Math.min(62,w*.12)),r=(w-s)*.47,a=s/2,W=w-s,H=h-s,d=`M${w/2} ${a}H${a+W-r}A${r} ${r} 0 0 1 ${a+W} ${a+r}V${a+H-r}A${r} ${r} 0 0 1 ${a+W-r} ${a+H}H${a+r}A${r} ${r} 0 0 1 ${a} ${a+H-r}V${a+r}A${r} ${r} 0 0 1 ${a+r} ${a}H${w/2}`;b.style.setProperty('--sw',s+'px');for(const i of['zt','zp']){$(i).setAttribute('d',d);$(i).setAttribute('stroke-width',s)}const n=$('zt').getTotalLength();$('zp').style.strokeDasharray=n;$('zp').style.strokeDashoffset=n*(1-S.spot/3)}
+const zeroFit=()=>{zero();ringSize();ringGo()};
 function spot(){const i=S.spot,x=SPOT[i];$('spot').innerHTML=!x?`<h3>You’re past zero</h3><p>You spotted all three. The lessons explain how each kind of attack works, and what to do about it.</p><a class="go" href="#lessons">Start lesson 1</a><button class="link" data-again="1">Play again</button>`:pickd==null?`<h3>${x.q}</h3>${x.o.map((o,n)=>`<button class="op" data-o="${n}">${o[0]}</button>`).join('')}`:`<h3>${pickd===x.a?'You caught it':'That one’s fine'}</h3><p><b>${x.o[pickd][0]}</b></p><p>${x.o[pickd][1]}</p><button class="go" data-next="1">${pickd===x.a?(i<2?'Next one':'Finish'):'Try again'}</button>`;zero()}
 function miniDetect(){const A=detectAll(SAMPLE,['many','deny','test'],homeLv),t0=SAMPLE[0].t,sp=SAMPLE[SAMPLE.length-1].t-t0,x=t=>(1+(t-t0)/sp*97).toFixed(2);
  $('mini').innerHTML=[ATTACKER,'support-4','payroll-2','cust-31'].map(w=>{const al=A.filter(a=>a.who===w).slice(0,1);return`<div class="lane${al.length?' hot':''}"><span>${w}</span><div class="track">${SAMPLE.filter(e=>e.who===w).map(e=>`<i class="${e.st>=400?'no':e.act==='pay'?'pay':''}" style="left:${x(e.t)}%"></i>`).join('')}${al.map(a=>`<b style="left:${x(a.t)}%"></b>`).join('')}</div></div>`}).join('');
@@ -489,7 +491,18 @@ function miniDetect(){const A=detectAll(SAMPLE,['many','deny','test'],homeLv),t0
 function typing(){clearTimeout(typeT);const W=['Spot a fake AI skill','Trace a stolen key','Read an attacker’s trail','Shut the door behind them'],e=$('typed');if(matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=W[0];return}let w=0,n=W[0].length,d=0;(function t(){if(S.view!=='home')return;e.textContent=W[w].slice(0,n);if(!d&&n>=W[w].length){d=1;typeT=setTimeout(t,2200)}else if(d&&n<=0){d=0;w=(w+1)%W.length;typeT=setTimeout(t,250)}else{n+=d?-1:1;typeT=setTimeout(t,d?22:48)}})()}
 function home(){const n=LES.filter((_,i)=>lok(i)).length,next=LES.findIndex((_,i)=>!lok(i));$('begin').textContent=n?'Carry on learning':'Start lesson 1';$('cont').textContent=n===LES.length?'Open the lessons':n?`Carry on, ${n} of ${LES.length} done`:'Start the course';
  $('path').innerHTML=LES.map((l,i)=>`<li><a href="#lessons" data-les="${i}"><span>${l.h}</span><span>${lok(i)?'Done':i===next&&n?'Next':''}</span></a></li>`).join('')+'<li><a class="last" href="#case"><span>Solve the case of the fake skill</span><span></span></a></li>';
- spot();miniDetect();typing()}
+ spot();miniDetect();if(ringOn)typing();ringGo()}
+// Attack traffic running around the hero ring. Where the ring is pink, attacks are stopped and turn into crosses.
+const BAD=['copy .env','steal session.json','run hidden.js','GET /admin','reset password','send keys out','login as root','download payload'],OKS=['GET /home 200','read README.md','user signed in','save draft','ping ok','sync files','load styles','backup done'];
+let ring=null,ringOn=true,ringSeen=true,ringT=0,ringP=0,ringRun=false;const calm=matchMedia('(prefers-reduced-motion:reduce)');
+function ringSize(){const c=$('code'),b=$('zero'),w=b.clientWidth,h=b.clientHeight;if(!w)return;const k=Math.min(devicePixelRatio||1,2),s=Math.max(30,Math.min(62,w*.12)),fs=s<44?9:12;c.width=w*k;c.height=h*k;
+ const lanes=(s<44?[-.24,.24]:[-.29,0,.29]).map((o,j)=>{const d=o*s,a=s/2-d,W=w-2*a,H=h-2*a,r=(w-s)*.47+d,q=Math.PI*r/2,sx=W-2*r,sy=H-2*r,len=2*sx+2*sy+4*q,n=Math.floor(len/(fs*.64)),ch=[];let i=j*3;while(ch.length<n){const bad=i%3===1,t=(bad?BAD:OKS)[(i*5+j)%8]+'   ';for(const x of t)if(ch.length<n)ch.push([x,bad]);i++}
+  const at=u=>{let x=u;if(x<sx/2)return[w/2+x,a,0];x-=sx/2;const arc=(cx,cy,g)=>[cx+r*Math.sin(g+x/r),cy-r*Math.cos(g+x/r),g+x/r];if(x<q)return arc(a+W-r,a+r,0);x-=q;if(x<sy)return[a+W,a+r+x,Math.PI/2];x-=sy;if(x<q)return arc(a+W-r,a+H-r,Math.PI/2);x-=q;if(x<sx)return[a+W-r-x,a+H,Math.PI];x-=sx;if(x<q)return arc(a+r,a+H-r,Math.PI);x-=q;if(x<sy)return[a,a+H-r-x,Math.PI*1.5];x-=sy;if(x<q)return arc(a+r,a+r,Math.PI*1.5);x-=q;return[a+r+x,a,0]};
+  return{ch,len,n,at,v:[20,-15,11][j],st:len*[0,.37,.7][j]}});ring={k,fs,lanes};ringDraw()}
+function ringDraw(){if(!ring)return;const c=$('code'),g=c.getContext('2d'),cs=getComputedStyle(c),base=cs.color,bad=cs.outlineColor,{k,fs}=ring;g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,c.width,c.height);g.font=`600 ${fs}px "Red Hat Mono",ui-monospace,monospace`;g.textAlign='center';g.textBaseline='middle';
+ for(const l of ring.lanes)for(let i=0;i<l.n;i++){let[x,b]=l.ch[i];if(x===' ')continue;const u=(((i*l.len/l.n+l.st+l.v*ringT)%l.len)+l.len)%l.len,hit=u/l.len<ringP,[px,py,an]=l.at(u);if(b&&hit)x='×';else if(b&&!calm.matches&&Math.random()<.035)x='#$%&01<>/'[Math.random()*9|0];g.fillStyle=hit?'#1c0410':b?bad:base;g.globalAlpha=hit?(b?.95:.5):b?1:.45;g.setTransform(k*Math.cos(an),k*Math.sin(an),-k*Math.sin(an),k*Math.cos(an),k*px,k*py);g.fillText(x,0,0)}
+ g.globalAlpha=1}
+function ringGo(){if(ringRun)return;ringRun=true;let last=0;const f=t=>{if(!ringOn||!ringSeen||calm.matches||S.view!=='home'){ringRun=false;ringP=S.spot/3;ringDraw();return}requestAnimationFrame(f);if(t-last<33)return;const d=last?Math.min(.1,(t-last)/1000):0;last=t;ringT+=d;ringP+=(S.spot/3-ringP)*Math.min(1,d*4);ringDraw()};requestAnimationFrame(f)}
 const HASH={learn:'lessons',lab:'case',detect:'detector',check:'score',privacy:'privacy-page',home:'home-page'},fromHash=()=>Object.keys(HASH).find(k=>HASH[k]===location.hash.slice(1))||'home';
 const VIEWS=['home','privacy','learn','lab','detect','check'];
 const STEPS=['Investigate','Scope','Respond','Defend','Report'];
@@ -607,8 +620,9 @@ on('sf',async e=>{e.preventDefault();const u=$('su').value.trim(),o=$('sr'),b=$(
  b.disabled=false;b.textContent='Check my website'},'submit');
 addEventListener('hashchange',()=>{const v=fromHash();if(v!==S.view)view(v);scrollTo(0,0)});
 on('menu',()=>{const o=$('mode').classList.toggle('open');$('menu').setAttribute('aria-expanded',o)});
-pick('spot','button',d=>{if(d.o)pickd=+d.o;else if(d.again){S.spot=0;pickd=null}else{if(pickd===SPOT[S.spot].a)S.spot++;pickd=null}$('zp').classList.add('move');spot();save();$('spot').querySelector('button,a').focus({preventScroll:true})});
-pick('tune','button',d=>{homeLv=+d.n;miniDetect()});const zro=new ResizeObserver(zero);zro.observe($('zero'));
+pick('spot','button',d=>{if(d.o)pickd=+d.o;else if(d.again){S.spot=0;pickd=null}else{if(pickd===SPOT[S.spot].a)S.spot++;pickd=null}$('zp').classList.add('move');spot();ringGo();save();$('spot').querySelector('button,a').focus({preventScroll:true})});
+pick('tune','button',d=>{homeLv=+d.n;miniDetect()});const zro=new ResizeObserver(zeroFit);zro.observe($('zero'));const zio=new IntersectionObserver(e=>{ringSeen=e[0].isIntersecting;if(ringSeen)ringGo()});zio.observe($('zero'));document.fonts?.ready.then(ringDraw);
+on('still',()=>{ringOn=!ringOn;$('still').textContent=ringOn?'Pause animation':'Play animation';if(ringOn){ringGo();typing()}else clearTimeout(typeT)});if(calm.matches)$('still').hidden=true;
 if(API){$('hf').hidden=false;$('askh').textContent='What can a stranger see about your website?';$('askp').textContent='Enter your address. We check the things anyone can see from outside, then tell you what to fix first.';$('askb').textContent='Or answer 15 questions about your business';$('askb').className='link'}
 on('hf',e=>{e.preventDefault();const u=$('hu').value.trim();if(!u)return;view('check');$('su').value=u;$('sf').requestSubmit()},'submit');
 pick('list','button',d=>les(+d.l));
