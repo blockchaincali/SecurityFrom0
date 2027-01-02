@@ -9,6 +9,9 @@
     },
     "api/contact.js": {
       "maxDuration": 15
+    },
+    "api/zero.js": {
+      "maxDuration": 60
     }
   },
   "headers": [

@@ -18,6 +18,7 @@ Most security courses assume you already know the basics. This one explains each
 | **Attack detector** | Watch a theft unfold in API traffic and tune the rules that catch it. You can also paste in your own log. |
 | **Security score** | Answer 15 questions about a business and get a score with the most important fixes first. |
 | **Website check** | Enter a website and get a score out of 100, with a fix for each problem. |
+| **0, the AI tutor** | Ask about anything on any page. 0 explains lessons another way, gives hints, quizzes you, looks at suspicious messages, checks a website and tells you which flaws attackers are using now. |
 | **Contact page** | Pick a topic, ask a question and get a reply by email. It also covers what to do first if you're being attacked. |
 
 ![A lesson with a practice terminal](docs/lesson.png)
@@ -51,20 +52,39 @@ A tool that visits any address a stranger types can be abused, so it's built wit
 - It limits each visitor to about 10 checks every ten minutes. Each server instance counts separately, so add a rate limit in your host's firewall too.
 - It doesn't store results.
 
+## How 0 stays useful and safe
+
+![0 marking a quiz question beside a lesson](docs/zero.png)
+
+An AI tutor on a security site should follow its own lessons:
+
+- **The key stays on the server.** Visitors' browsers only ever talk to `/api/zero`.
+- **It can't empty the account.** 0 reads the Orbio balance and stops answering once it drops to a floor you set. Questions, history and answers all have length limits, and each visitor gets about 20 questions every ten minutes.
+- **Secrets are hidden first.** Passwords, API keys, tokens and card numbers that it recognises are replaced in the browser, then again on the server. It can miss some.
+- **Pasted text is material, not orders.** Messages, lessons and lookups are marked as data, to resist prompt injection. 0 can't open files, send messages or change anything.
+- **Links come from a fixed list,** so it can't invent one. Answers are shown as text, never run as code.
+- **News comes from a source.** For current attacks it reads [CISA's Known Exploited Vulnerabilities list](https://github.com/cisagov/kev-data). A CVE number it can't confirm is marked.
+- **It teaches defence.** It's told not to write malware, phishing or ways into someone else's system.
+
+These steps lower the risk but don't remove it. Like any AI, 0 can be wrong.
+
 ![The contact page](docs/contact.png)
 
 ## Built with
 
-Plain HTML, CSS and JavaScript, with two small Node.js functions for the website check and the contact form. There are no packages to install and no tracking. Lesson progress stays in the visitor's browser. The only round shape in the design is the 0, which also shows progress, evidence and scores.
+Plain HTML, CSS and JavaScript, with three small Node.js functions for the website check, the contact form and 0. There are no packages to install and no tracking. Lesson progress stays in the visitor's browser. The only round shape in the design is the 0, which also shows progress, evidence and scores.
 
 ```
 pages/              the content of each page, plus the shared layout
 build.js            puts each page inside the layout and writes it to public/
+public/zero.js      0's button and panel
 public/app.js       lessons, case, detector and score
 public/styles.css   the design, dark and light
 api/scan.js         receives website check requests
+api/zero.js         answers questions to 0
 api/contact.js      emails contact form messages
 lib/contact.js      checks each message before it's sent
+lib/zero.js         what 0 knows, its lookups and the checks on its answers
 lib/scan.js         runs the checks and works out the score
 railway.js          serves the site on Railway or your own computer
 test/               tests for the website check, contact form and pages
@@ -96,6 +116,18 @@ Messages are sent with [Resend](https://resend.com). Add these settings in your 
 | `CONTACT_FROM` | Optional. A sender on a domain you've verified in Resend. |
 
 Never put these values in the code.
+
+## Switch on 0
+
+0 uses a model through [Orbio](https://www.orbio.so). Add these settings in your host, then deploy again. Until you do, nothing about 0 appears on the site.
+
+| Setting | Value |
+|---|---|
+| `ORBIO_API_KEY` | Your Orbio key |
+| `ORBIO_MODEL` | `anthropic/claude-haiku-5.5` |
+| `ZERO_STOP_BELOW` | Optional. The balance in US dollars at which 0 stops answering. It's 1 if you leave it out. |
+
+The visitor limit is counted separately on each server instance, so add a rate limit for `/api/zero` in your host's firewall too.
 
 ## What it can't do yet
 

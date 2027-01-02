@@ -8,6 +8,6 @@
   "scripts": {
     "build": "node build.js",
     "start": "node railway.js",
-    "test": "node --test test/scan.test.js test/contact.test.js test/site.test.js"
+    "test": "node --test test/scan.test.js test/contact.test.js test/zero.test.js test/site.test.js"
   }
 }
